@@ -57,8 +57,7 @@ class EffectsManager {
 
             CCSprite* bg = nullptr;
 
-            CCObject* obj;
-            CCARRAY_FOREACH(layer->getChildren(), obj) {
+            for (auto obj : CCArrayExt<CCObject*>(layer->getChildren())) {
                 if (CCSprite* spr = dynamic_cast<CCSprite*>(obj)) {
                     if (spr->getScaledContentSize().width >= CCDirector::sharedDirector()->getWinSize().width - 5) {
                         bg = spr;
@@ -78,8 +77,7 @@ class EffectsManager {
             float bg2_maxAlpha = 90.f;
             float bg2_offsetAlpha = 50.f;
 
-            CCObject* rObj;
-            CCARRAY_FOREACH(layer->getChildren(), rObj) {
+            for (auto rObj : CCArrayExt<CCObject*>(layer->getChildren())) {
                 if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
                     if (spr->getPositionY() < 1) {
                         spr->setOpacity(50);
@@ -203,8 +201,7 @@ class EffectsManager {
 
             CCSprite* bg = nullptr;
 
-            CCObject* obj;
-            CCARRAY_FOREACH(layer->getChildren(), obj) {
+            for (auto obj : CCArrayExt<CCObject*>(layer->getChildren())) {
                 if (CCSprite* spr = dynamic_cast<CCSprite*>(obj)) {
                     if (spr->getScaledContentSize().width >= CCDirector::sharedDirector()->getWinSize().width - 5) {
                         bg = spr;
@@ -215,155 +212,130 @@ class EffectsManager {
             bg->setZOrder(-10);
             bg->setColor({ 65, 41, 142 });
 
-            auto winSize = CCDirector::sharedDirector()->getWinSize();
-            ccBlendFunc blending = {GL_ONE, GL_ONE};
-
-            float bg1_maxAlpha = 50.f;
-            float bg1_offsetAlpha = 130.f;
-
-            CCObject* rObj;
-            CCARRAY_FOREACH(layer->getChildren(), rObj) {
-                if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
-                    if (spr->getPositionY() < 1) {
-                        spr->setOpacity(50);
-                    }
-                    
-                }
-            }
-
-            // BG 1
-
-            CCSprite* bg1 = CCSprite::create("GrD_demon4_bg.png"_spr);
-            bg1->setBlendFunc(blending);
-            float bg1_scale = winSize.width / bg1->getContentSize().width; 
-            bg1->setOpacity(0);
-            bg1->setScale(bg1_scale);
-            bg1->setColor({ 76, 63, 118 });
-            layer->addChild(bg1);
-            bg1->setAnchorPoint({0.5, 0});
-            bg1->setPosition({winSize.width / 2, 0});
-            bg1->setZOrder(-5);
-            float bg1_height = bg1->getScaledContentSize().height;
-            auto movedown1 = CCMoveTo::create(20, {winSize.width / 2, bg1_height * -0.35f});
-
-            auto moveup1 = CCMoveTo::create(0, {winSize.width / 2, 0});
-            auto move_seq1 = CCSequence::create(movedown1, moveup1, nullptr);
-            auto move_rseq1 = CCRepeatForever::create(move_seq1);
-
-            // lol
-            auto alpha_seq1 = CCSequence::create(
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, 0.f),
-                nullptr
-            );
-
-            auto alpha_rseq1 = CCRepeatForever::create(alpha_seq1);
-            bg1->runAction(move_rseq1);
-            bg1->runAction(alpha_rseq1);
-        }
-
-        inline static void legendaryBackground(LevelInfoLayer* layer, int aredlPos) {
-            
-            if (Mod::get()->getSettingValue<bool>("infinite-demon-disable")) {
-                return;
-            }
-
-            CCSprite* bg = nullptr;
-
-            CCObject* obj;
-            CCARRAY_FOREACH(layer->getChildren(), obj) {
-                if (CCSprite* spr = dynamic_cast<CCSprite*>(obj)) {
-                    if (spr->getScaledContentSize().width >= CCDirector::sharedDirector()->getWinSize().width - 5) {
-                        bg = spr;
-                    }
-                }
-            }
-
-            bg->setZOrder(-10);
-            bg->setColor({ 207, 112, 254 });
-
-            auto winSize = CCDirector::sharedDirector()->getWinSize();
-            ccBlendFunc blending = {GL_ONE, GL_ONE};
-
-            float bg1_maxAlpha = 40.f;
-            float bg1_offsetAlpha = 100.f;
-
-            CCObject* rObj;
-            CCARRAY_FOREACH(layer->getChildren(), rObj) {
-                if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
-                    if (spr->getPositionY() < 1) {
-                        spr->setOpacity(50);
-                    }
-                    
-                }
-            }
-
-            // BG 1
-
-            CCSprite* bg1 = CCSprite::create("GrD_demon4_bg.png"_spr);
-            bg1->setBlendFunc(blending);
-            float bg1_scale = winSize.width / bg1->getContentSize().width; 
-            bg1->setOpacity(0);
-            bg1->setScale(bg1_scale);
-            bg1->setColor({ 55, 48, 78 });
-            layer->addChild(bg1);
-            bg1->setAnchorPoint({0.5, 0});
-            bg1->setPosition({winSize.width / 2, 0});
-            bg1->setZOrder(-5);
-            float bg1_height = bg1->getScaledContentSize().height;
-            auto movedown1 = CCMoveTo::create(20, {winSize.width / 2, bg1_height * -0.25f});
-
-            auto moveup1 = CCMoveTo::create(0, {winSize.width / 2, 0});
-            auto move_seq1 = CCSequence::create(movedown1, moveup1, nullptr);
-            auto move_rseq1 = CCRepeatForever::create(move_seq1);
-
-            // lol
-            auto alpha_seq1 = CCSequence::create(
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
-                CCFadeTo::create(1.f, 0.f),
-                nullptr
-            );
-
-            auto alpha_rseq1 = CCRepeatForever::create(alpha_seq1);
-            bg1->runAction(move_rseq1);
-            bg1->runAction(alpha_rseq1);
-        }
+Use code with caution.
+auto winSize = CCDirector::sharedDirector()->getWinSize();
+ccBlendFunc blending = {GL_ONE, GL_ONE};
+float bg1_maxAlpha = 50.f;
+float bg1_offsetAlpha = 130.f;
+for (auto rObj : CCArrayExt<CCObject*>(layer->getChildren())) {
+if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
+if (spr->getPositionY() < 1) {
+spr->setOpacity(50);
+}
+}
+}
+// BG 1
+CCSprite* bg1 = CCSprite::create("GrD_demon4_bg.png"_spr);
+bg1->setBlendFunc(blending);
+float bg1_scale = winSize.width / bg1->getContentSize().width;
+bg1->setOpacity(0);
+bg1->setScale(bg1_scale);
+bg1->setColor({ 76, 63, 118 });
+layer->addChild(bg1);
+bg1->setAnchorPoint({0.5, 0});
+bg1->setPosition({winSize.width / 2, 0});
+bg1->setZOrder(-5);
+float bg1_height = bg1->getScaledContentSize().height;
+auto movedown1 = CCMoveTo::create(20, {winSize.width / 2, bg1_height * -0.35f});
+auto moveup1 = CCMoveTo::create(0, {winSize.width / 2, 0});
+auto move_seq1 = CCSequence::create(movedown1, moveup1, nullptr);
+auto move_rseq1 = CCRepeatForever::create(move_seq1);
+// lol
+auto alpha_seq1 = CCSequence::create(
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, 0.f),
+nullptr
+);
+auto alpha_rseq1 = CCRepeatForever::create(alpha_seq1);
+bg1->runAction(move_rseq1);
+bg1->runAction(alpha_rseq1);
+}
+inline static void legendaryBackground(LevelInfoLayer* layer, int aredlPos) {
+if (Mod::get()->getSettingValue("infinite-demon-disable")) {
+return;
+}
+CCSprite* bg = nullptr;
+for (auto obj : CCArrayExt<CCObject*>(layer->getChildren())) {
+if (CCSprite* spr = dynamic_cast<CCSprite*>(obj)) {
+if (spr->getScaledContentSize().width >= CCDirector::sharedDirector()->getWinSize().width - 5) {
+bg = spr;
+}
+}
+}
+bg->setZOrder(-10);
+bg->setColor({ 207, 112, 254 });
+auto winSize = CCDirector::sharedDirector()->getWinSize();
+ccBlendFunc blending = {GL_ONE, GL_ONE};
+float bg1_maxAlpha = 40.f;
+float bg1_offsetAlpha = 100.f;
+for (auto rObj : CCArrayExt<CCObject*>(layer->getChildren())) {
+if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
+if (spr->getPositionY() < 1) {
+spr->setOpacity(50);
+}
+}
+}
+// BG 1
+CCSprite* bg1 = CCSprite::create("GrD_demon4_bg.png"_spr);
+bg1->setBlendFunc(blending);
+float bg1_scale = winSize.width / bg1->getContentSize().width;
+bg1->setOpacity(0);
+bg1->setScale(bg1_scale);
+bg1->setColor({ 55, 48, 78 });
+layer->addChild(bg1);
+bg1->setAnchorPoint({0.5, 0});
+bg1->setPosition({winSize.width / 2, 0});
+bg1->setZOrder(-5);
+float bg1_height = bg1->getScaledContentSize().height;
+auto movedown1 = CCMoveTo::create(20, {winSize.width / 2, bg1_height * -0.25f});
+auto moveup1 = CCMoveTo::create(0, {winSize.width / 2, 0});
+auto move_seq1 = CCSequence::create(movedown1, moveup1, nullptr);
+auto move_rseq1 = CCRepeatForever::create(move_seq1);
+// lol
+auto alpha_seq1 = CCSequence::create(
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, CCRANDOM_MINUS1_1() * bg1_maxAlpha + bg1_offsetAlpha),
+CCFadeTo::create(1.f, 0.f),
+nullptr
+);
+auto alpha_rseq1 = CCRepeatForever::create(alpha_seq1);
+bg1->runAction(move_rseq1);
+bg1->runAction(alpha_rseq1);
+}
 };
-
 #endif
