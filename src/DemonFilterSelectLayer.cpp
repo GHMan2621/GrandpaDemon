@@ -29,8 +29,7 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
         handleTouchPriority(this);
         CCLayer* layer = nullptr;
 
-        CCObject* layerObj;
-        CCARRAY_FOREACH(this->getChildren(), layerObj) {
+        for (auto layerObj : CCArrayExt<CCObject*>(this->getChildren())) {
             if (auto newObj = static_cast<CCLayer*>(layerObj)) {
                 layer = newObj;
             }
@@ -40,8 +39,7 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
         CCLabelBMFont* label = nullptr;
         CCMenu* menu = nullptr;
         
-        CCObject* obj;
-        CCARRAY_FOREACH(layer->getChildren(), obj) {
+        for (auto obj : CCArrayExt<CCObject*>(layer->getChildren())) {
             if (auto newObj = dynamic_cast<CCScale9Sprite*>(obj)) {
                 s9spr = newObj;
             } else if (auto newObj2 = dynamic_cast<CCLabelBMFont*>(obj)) {
@@ -51,11 +49,8 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
             }
         }
 
-
-        // Find OK Button
         CCMenuItemSpriteExtra* okButton = nullptr;
-        CCObject* obj_ok;
-        CCARRAY_FOREACH(menu->getChildren(), obj_ok) {
+        for (auto obj_ok : CCArrayExt<CCObject*>(menu->getChildren())) {
             if (auto newObj = dynamic_cast<CCMenuItemSpriteExtra*>(obj_ok)) {
                 if (newObj->getPositionY() < 0) {
                     okButton = newObj;
@@ -74,7 +69,6 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
 
         handleTouchPriority(this);
 
-        // create new menu
         auto newMenu = CCMenu::create();
         layer->addChild(newMenu);
         newMenu->setPosition({layer->getContentSize().width / 2 - 3, layer->getContentSize().height * 0.38f});
@@ -86,8 +80,6 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
         instantSearch->setPosition({label->getPositionX(), layer->getContentSize().height * 0.52f});
         instantSearch->setScale(0.8f);
         layer->addChild(instantSearch);
-        
-        // create buttons and sprites
 
         auto demon0Spr = CCSprite::createWithSpriteFrameName("GrD_demon0_text.png"_spr);
         this->m_fields->m_demon0Spr = demon0Spr;
@@ -129,7 +121,7 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
     void onButton0(CCObject* sender) {
         ListManager::filterType = 0;
         ListManager::isSupremeSearching = true;
-        auto browserLayer = LevelBrowserLayer::create(ListManager::getSearchObject(349, 249)); // should go to 499
+        auto browserLayer = LevelBrowserLayer::create(ListManager::getSearchObject(349, 249));
         geode::cocos::switchToScene(browserLayer);
     }
     void onButton1(CCObject* sender) {
