@@ -211,8 +211,7 @@ class EffectsManager {
 
             bg->setZOrder(-10);
             bg->setColor({ 65, 41, 142 });
-
-Use code with caution.
+            
 auto winSize = CCDirector::sharedDirector()->getWinSize();
 ccBlendFunc blending = {GL_ONE, GL_ONE};
 float bg1_maxAlpha = 50.f;
