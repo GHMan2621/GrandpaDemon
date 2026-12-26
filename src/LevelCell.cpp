@@ -1,4 +1,4 @@
-include <Geode/Bindings.hpp>
+#include <Geode/Bindings.hpp>
 #include <Geode/modify/LevelCell.hpp>
 #include "ListManager.h"
 #include "EffectsManager.h"
