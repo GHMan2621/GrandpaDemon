@@ -21,21 +21,13 @@ class $modify(GrDInfoLayer, LevelInfoLayer) {
             return;
         }
 
-        // Get the original difficulty icon
         CCSprite* originalIcon = nullptr;
         bool iconFound = false;
 
-        // Iterate through every object that is a direct child of the layer to find the difficulty face.
-        CCObject* obj;
-        CCARRAY_FOREACH(this->getChildren(), obj) {
-            // Check to see if the object is a sprite.
+        for (auto obj : CCArrayExt<CCObject*>(this->getChildren())) {
             if (CCSprite* newObj = dynamic_cast<CCSprite*>(obj)) {
-                // Check to see if the object is the demon difficulty icon
-                // Note that the child-index "stars-icon" doesn't appear to work all the time.
-                // Instead of using an absolute index, get the object that fits the following criteria:
                 if (newObj->getPosition() == m_difficultySprite->getPosition()
                 && newObj->getZOrder() == 3) {
-                    //newObj->setColor({0, 255, 0});
                     originalIcon = newObj;
                     iconFound = true;
                     break;
@@ -43,7 +35,6 @@ class $modify(GrDInfoLayer, LevelInfoLayer) {
             }
         }
 
-        // If the demon face somehow isn't found, notify the user.
         if (originalIcon == nullptr || !iconFound) {
             auto alert = FLAlertLayer::create("Error", "There was a problem loading the demon difficulty face.\nYour sceen resolution may not be supported.\n\n<cb>-Grandpa Demon</c>", "OK");
             alert->m_scene = this;
@@ -52,7 +43,6 @@ class $modify(GrDInfoLayer, LevelInfoLayer) {
         }
 
         CCSprite* newIcon = ListManager::getSpriteFromPosition(aredlPos, true);
-        //CCSprite* newIcon = CCSprite::createWithSpriteFrameName("GrD_demon0_text.png"_spr);
         newIcon->setID("grd-difficulty");
         
         auto newPos = originalIcon->getPosition();
@@ -60,8 +50,7 @@ class $modify(GrDInfoLayer, LevelInfoLayer) {
         newIcon->setZOrder(originalIcon->getZOrder()+10);
         
 
-        CCObject* clearObj;
-        CCARRAY_FOREACH(originalIcon->getChildren(), clearObj) {
+        for (auto clearObj : CCArrayExt<CCObject*>(originalIcon->getChildren())) {
             if (CCSprite* newObj = dynamic_cast<CCSprite*>(clearObj)) {
                 if (newObj->getTag() == 69420) {
                     newObj->removeFromParentAndCleanup(true);
@@ -69,8 +58,7 @@ class $modify(GrDInfoLayer, LevelInfoLayer) {
             }
         }
 
-        CCObject* iconObj;
-        CCARRAY_FOREACH(originalIcon->getChildren(), iconObj) {
+        for (auto iconObj : CCArrayExt<CCObject*>(originalIcon->getChildren())) {
             if (CCSprite* newObj = dynamic_cast<CCSprite*>(iconObj)) {
                 newObj->setTag(69420);
                 this->addChild(newObj);
