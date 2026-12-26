@@ -1,4 +1,9 @@
+# v1.3.0
+
+* Made compatible with 2.2091
+
 # v1.2.0
+
 * Made compatible with 2.206
 * Fixed a crash that occured when trying to search for Grandpa Demons with Grandpa Demon disabled
 
