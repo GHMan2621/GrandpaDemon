@@ -21,8 +21,9 @@ class $modify(MenuLayer) {
 		}
 
 		auto req = web::WebRequest();
+		req.userAgent("GrandpaDemon-Geode/1.2.1");
 		m_fields->m_listener.spawn(
-			req.get("https://api.aredl.net/api/aredl/list"),
+			req.get("https://api.aredl.net/v2/api/aredl/levels"),
 			[](web::WebResponse res) {
 				auto str = res.string().unwrapOr("Failed.");
 				if (res.code() != 200 || str == "Failed." || str == "-1") {
