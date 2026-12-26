@@ -268,7 +268,7 @@ bg1->runAction(move_rseq1);
 bg1->runAction(alpha_rseq1);
 }
 inline static void legendaryBackground(LevelInfoLayer* layer, int aredlPos) {
-if (Mod::get()->getSettingValue("infinite-demon-disable")) {
+if (Mod::get()->getSettingValue<bool>("infinite-demon-disable")) {
 return;
 }
 CCSprite* bg = nullptr;
